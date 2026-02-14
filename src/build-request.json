@@ -1,0 +1,145 @@
+{
+  "kind": "build_request",
+  "title": "Sugar-mama themed public chat room (message board)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single public chat-room experience where users can post text messages and view the most recent messages, using a sugar-mama themed but tasteful UI copy (English only).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Chat room",
+          "Sugar mama",
+          "Build it'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can type a message and submit it to the backend.",
+        "The chat view shows a list of messages in reverse-chronological order (newest first) or chronological order with clear timestamps (choose one and apply consistently).",
+        "User-facing UI text is in English.",
+        "Theme is present in labels/headings but avoids explicit sexual content in default copy."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Backend: implement persistent storage for chat messages in the single Motoko main actor, with APIs to create a message and to list recent messages with pagination/limits to prevent unbounded responses.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Chat room",
+          "Build it'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is an update call to add a message (at minimum: message text, createdAt timestamp, optional display name/alias).",
+        "There is a query call to fetch recent messages with a configurable limit and an optional cursor/page mechanism.",
+        "The backend enforces a maximum message length and rejects empty/whitespace-only messages.",
+        "Data persists across canister upgrades using stable storage patterns (no migration file unless required by template state)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Frontend: implement the chat room screen with (1) message composer (alias + message), (2) message list, and (3) periodic refresh using React Query polling (not real-time sockets).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Chat room",
+          "Build it'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Message composer includes an optional alias field and a message textarea/input.",
+        "Submitting shows loading state and errors in the UI (e.g., toast/inline).",
+        "The message list refreshes automatically on an interval via React Query polling and also updates immediately after posting.",
+        "The UI remains usable on mobile and desktop (responsive layout)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add basic client-side and server-side safety constraints: rate limiting and simple content rules suitable for a public room (e.g., block empty messages; optionally block obvious spam patterns), and clearly display a short community guideline note in the UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Chat room",
+          "Sugar mama"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend prevents rapid repeated posting from the same principal beyond a reasonable threshold (define a simple rule and enforce it).",
+        "Frontend shows a brief guideline blurb in English.",
+        "If a message is rejected (rate limit or validation), the user sees a clear error message."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Define and apply a coherent, distinct visual theme for the app (not blue/purple): a “luxury lounge” aesthetic (e.g., deep charcoal + champagne gold + cream), consistent typography, and card-based layout using the existing Tailwind/Shadcn component system.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Sugar mama",
+          "Build it'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Colors, typography, and spacing feel consistent across the chat screen.",
+        "Primary actions (Post) and key surfaces (message cards) follow the chosen theme.",
+        "No blue/purple-dominant palette is used."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Frontend: add required generated images as static assets and use them in the UI (e.g., header/hero background and app mark), served from frontend/public/assets/generated (no backend image routing).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Build it'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "Images are used in a way that matches the theme and does not harm readability (text contrast maintained)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not edit files under frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "No WebSockets/Socket.io or true real-time messaging; implement polling-based updates only.",
+    "No third-party authentication providers; do not add Facebook/GitHub/Auth0 login.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Private 1:1 messaging or DMs.",
+    "Matchmaking, profiles, swiping, or dating marketplace features.",
+    "Payments, subscriptions, or tipping.",
+    "Media sharing (images/video upload) in chat.",
+    "Automated moderation using external AI services."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract luxury lounge header background with subtle bokeh lights (lounge-header-bg.dim_1600x600.png)",
+      "Minimal elegant monogram-style app logo mark, gold on transparent background (luxe-chat-mark.dim_512x512.png)",
+      "Small decorative chat bubble icon set, gold/cream on transparent background (chat-icons-set.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

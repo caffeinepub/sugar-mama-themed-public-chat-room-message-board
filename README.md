@@ -1,2 +1,3 @@
-# sugar-mama-themed-public-chat-room-message-board
-Exported from Caffeine project: Sugar-mama themed public chat room (message board)
+## Sugar-mama themed public chat room (message board)
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

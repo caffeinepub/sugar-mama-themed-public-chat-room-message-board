@@ -1,0 +1,20 @@
+{
+  "backend/main.mo": "Motoko actor implementing a public message queue with rate limiting, max size enforcement, and APIs to send, fetch, and clear messages.",
+  "feature_evidence.json": "Feature evidence report mapping features to related frontend files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing the purpose of each frontend file in the project.",
+  "frontend/index.css": "Tailwind base stylesheet defining OKLCH color variables and theming for light and dark modes.",
+  "frontend/index.html": "Basic HTML shell loading the React application root and main script.",
+  "frontend/src/App.tsx": "Root React component providing theme support and rendering the chat room page with a notification system.",
+  "frontend/src/components/chat/CommunityGuidelines.tsx": "UI alert component displaying community guidelines for chat users.",
+  "frontend/src/components/chat/MessageComposer.tsx": "Form component for composing and sending chat messages with validation and cooldown checks.",
+  "frontend/src/components/chat/MessageList.tsx": "List component displaying chat messages with loading states and timestamp formatting.",
+  "frontend/src/hooks/useActor.ts": "React hook creating and caching an authenticated or anonymous backend actor via React Query.",
+  "frontend/src/hooks/useChatMessages.ts": "React Query hooks for polling recent messages and sending new ones through the backend actor.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides a React context and provider for Internet Identity authentication, managing login state and loading stored identities.",
+  "frontend/src/index.css": "Defines global Tailwind layers and custom luxury-themed color variables for light and dark modes.",
+  "frontend/src/lib/safety.ts": "Implements client-side message validation, cooldown checks, and backend error formatting for chat safety.",
+  "frontend/src/main.tsx": "Bootstraps the React app, wrapping it with React Query and Internet Identity providers.",
+  "frontend/src/pages/ChatRoomPage.tsx": "Renders the main chat room UI with message list, composer, theme toggle, guidelines, and styled header/footer.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom colors, fonts, shadows, animations, and plugins to support the luxury theme.",
+  "project_state.json": "Stores project metadata, feature definitions, requirements, and current architectural state."
+}

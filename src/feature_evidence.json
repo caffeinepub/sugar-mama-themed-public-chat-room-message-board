@@ -1,0 +1,105 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-public-chat-room-experience-where-users-can-post-text-messages-and-view-the-most-recent-messages-using-a-sugar-mama-themed-but-tasteful-ui-copy-english-only",
+      "featureTitle": "Create a single public chat-room experience where users can post text messages and view the most recent messages, using a sugar-mama themed but tasteful UI copy (English only).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/chat/MessageComposer.tsx",
+        "frontend/src/components/chat/MessageList.tsx",
+        "frontend/src/pages/ChatRoomPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-frontend-implement-the-chat-room-screen-with-1-message-composer-alias-message-2-message-list-and-3-periodic-refresh-using-react-query-polling-not-real-time-sockets",
+      "featureTitle": "Frontend: implement the chat room screen with (1) message composer (alias + message), (2) message list, and (3) periodic refresh using React Query polling (not real-time sockets).",
+      "files": [
+        "frontend/src/components/chat/MessageComposer.tsx",
+        "frontend/src/hooks/useChatMessages.ts",
+        "frontend/src/pages/ChatRoomPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-client-side-and-server-side-safety-constraints-rate-limiting-and-simple-content-rules-suitable-for-a-public-room-e-g-block-empty-messages-optionally-block-obvious-spam-patterns-and-clearly-display-a-short-community-guideline-note-in-the-ui",
+      "featureTitle": "Add basic client-side and server-side safety constraints: rate limiting and simple content rules suitable for a public room (e.g., block empty messages; optionally block obvious spam patterns), and clearly display a short community guideline note in the UI.",
+      "files": [
+        "frontend/src/components/chat/CommunityGuidelines.tsx",
+        "frontend/src/components/chat/MessageComposer.tsx",
+        "frontend/src/lib/safety.ts",
+        "frontend/src/pages/ChatRoomPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-distinct-visual-theme-for-the-app-not-blue-purple-a-luxury-lounge-aesthetic-e-g-deep-charcoal-champagne-gold-cream-consistent-typography-and-card-based-layout-using-the-existing-tailwind-shadcn-component-system",
+      "featureTitle": "Define and apply a coherent, distinct visual theme for the app (not blue/purple): a “luxury lounge” aesthetic (e.g., deep charcoal + champagne gold + cream), consistent typography, and card-based layout using the existing Tailwind/Shadcn component system.",
+      "files": [
+        "frontend/src/components/chat/MessageList.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/ChatRoomPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-frontend-add-required-generated-images-as-static-assets-and-use-them-in-the-ui-e-g-header-hero-background-and-app-mark-served-from-frontend-public-assets-generated-no-backend-image-routing",
+      "featureTitle": "Frontend: add required generated images as static assets and use them in the UI (e.g., header/hero background and app mark), served from frontend/public/assets/generated (no backend image routing).",
+      "files": [
+        "frontend/src/pages/ChatRoomPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

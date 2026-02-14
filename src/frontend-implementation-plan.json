@@ -1,0 +1,153 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Luxury Lounge Public Chat Room",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a single public chat-room UI where users can post and browse recent messages with tasteful sugar-mama themed English copy.",
+      "acceptanceCriteria": [
+        "Users can type a message and submit it to the backend.",
+        "The chat view shows a list of messages in reverse-chronological order (newest first) with clear timestamps.",
+        "User-facing UI text is in English.",
+        "Theme is present in labels/headings but avoids explicit sexual content in default copy."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app UI that renders the single Chat Room screen (no extra top-level pages). Wire navigation/layout so the chat room is the primary view on load."
+        },
+        {
+          "path": "frontend/src/pages/ChatRoomPage.tsx",
+          "operation": "create",
+          "description": "Implement the Chat Room screen: header + message composer + message list with timestamps and newest-first ordering. Use shadcn-ui components (e.g., Card, Button, Input/Textarea) to provide consistent surfaces and controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageList.tsx",
+          "operation": "create",
+          "description": "Create a message list component that renders message cards and timestamps consistently (newest first). Use shadcn-ui card-like components for message items; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageComposer.tsx",
+          "operation": "create",
+          "description": "Create a message composer component with optional alias and message input. Format outgoing content to include alias when provided (since the backend interface only accepts content). Use shadcn-ui form controls and primary action button; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add React Query polling-based refresh, posting flow with loading/error UI, and responsive layout for the chat room.",
+      "acceptanceCriteria": [
+        "Message composer includes an optional alias field and a message textarea/input.",
+        "Submitting shows loading state and errors in the UI (e.g., toast/inline).",
+        "The message list refreshes automatically on an interval via React Query polling and also updates immediately after posting.",
+        "The UI remains usable on mobile and desktop (responsive layout)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useChatMessages.ts",
+          "operation": "create",
+          "description": "Implement React Query hooks that call the existing backend actor capabilities to (a) fetch latest messages with a limit and (b) send a message. Configure polling (refetchInterval) for the list query and invalidate/refetch immediately after a successful post."
+        },
+        {
+          "path": "frontend/src/pages/ChatRoomPage.tsx",
+          "operation": "modify",
+          "description": "Wire useChatMessages into the Chat Room screen: show loading states for initial load and posting, display errors inline near the composer and/or above the list, and implement a responsive two-section layout (composer + list) that works on mobile and desktop. Use shadcn-ui layout primitives/components where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageComposer.tsx",
+          "operation": "modify",
+          "description": "Add submit loading/disabled states and surface backend rejection errors clearly in English (inline helper text and/or an alert). Use shadcn-ui feedback components if available (e.g., Alert); verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add client-side safety checks (basic rate limiting + simple content rules) and display community guidelines; show clear errors when rejected.",
+      "acceptanceCriteria": [
+        "Backend prevents rapid repeated posting from the same principal beyond a reasonable threshold (define a simple rule and enforce it).",
+        "Frontend shows a brief guideline blurb in English.",
+        "If a message is rejected (rate limit or validation), the user sees a clear error message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/safety.ts",
+          "operation": "create",
+          "description": "Add client-side safety utilities: trim/empty checks, max-length precheck aligned with backend constraints, optional simple spam-pattern detection, and a lightweight client-side cooldown timer to discourage rapid repeats before calling the backend."
+        },
+        {
+          "path": "frontend/src/components/chat/CommunityGuidelines.tsx",
+          "operation": "create",
+          "description": "Create a short community guideline note component in English (tasteful, public-room appropriate). Use shadcn-ui Card/Alert styling for readability; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageComposer.tsx",
+          "operation": "modify",
+          "description": "Integrate safety.ts checks: block empty/whitespace-only messages, apply max-length precheck, apply client cooldown, and display clear English validation messages without attempting to post. If the backend rejects a message, map the error to a friendly UI message."
+        },
+        {
+          "path": "frontend/src/pages/ChatRoomPage.tsx",
+          "operation": "modify",
+          "description": "Render the CommunityGuidelines component prominently near the composer (above or below) and ensure the overall screen copy remains English-only and tasteful."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a luxury lounge visual theme (deep charcoal + champagne gold + cream) with consistent typography and card-based layout using Tailwind/Shadcn.",
+      "acceptanceCriteria": [
+        "Colors, typography, and spacing feel consistent across the chat screen.",
+        "Primary actions (Post) and key surfaces (message cards) follow the chosen theme.",
+        "No blue/purple-dominant palette is used."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind CSS variable tokens (background/foreground/primary/card/etc.) for the luxury lounge palette (charcoal/champagne/cream), ensuring good contrast and avoiding blue/purple dominance. Keep typography consistent (base font + headings)."
+        },
+        {
+          "path": "frontend/src/pages/ChatRoomPage.tsx",
+          "operation": "modify",
+          "description": "Adjust layout and component variants/classes to match the theme: card-based message items, champagne-gold primary action styling, and consistent spacing/typography. Use shadcn-ui components to enforce consistency; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageList.tsx",
+          "operation": "modify",
+          "description": "Apply themed card styling for messages (cream/charcoal surfaces and subtle borders/shadows) and ensure timestamps and metadata are readable. Use shadcn-ui Card where appropriate; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add required generated images as static assets under frontend/public/assets/generated and reference them in the UI without backend routing.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "Images are used in a way that matches the theme and does not harm readability (text contrast maintained)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/lounge-header-bg.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated header background image asset at the exact path frontend/public/assets/generated/lounge-header-bg.dim_1600x600.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/luxe-chat-mark.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo mark image asset at the exact path frontend/public/assets/generated/luxe-chat-mark.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/chat-icons-set.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated decorative icon set image asset at the exact path frontend/public/assets/generated/chat-icons-set.dim_256x256.png."
+        },
+        {
+          "path": "frontend/src/pages/ChatRoomPage.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/lounge-header-bg.dim_1600x600.png in the header/hero area, and display frontend/public/assets/generated/luxe-chat-mark.dim_512x512.png as the app mark. Optionally use frontend/public/assets/generated/chat-icons-set.dim_256x256.png for small decorative accents. Ensure text contrast/readability is maintained over the background."
+        }
+      ]
+    }
+  ]
+}

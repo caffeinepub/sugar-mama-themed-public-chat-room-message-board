@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a sugar-mama–themed chat application (chat room experience).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Abstract luxury lounge header background with subtle bokeh lights (lounge-header-bg.dim_1600x600.png)\n- Minimal elegant monogram-style app logo mark, gold on transparent background (luxe-chat-mark.dim_512x512.png)\n- Small decorative chat bubble icon set, gold/cream on transparent background (chat-icons-set.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-public-chat-room-experience-where-users-can-post-text-messages-and-view-the-most-recent-messages-using-a-sugar-mama-themed-but-tasteful-ui-copy-english-only",
+      "title": "Create a single public chat-room experience where users can post text messages and view the most recent messages, using a sugar-mama themed but tasteful UI copy (English only).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-frontend-implement-the-chat-room-screen-with-1-message-composer-alias-message-2-message-list-and-3-periodic-refresh-using-react-query-polling-not-real-time-sockets",
+      "title": "Frontend: implement the chat room screen with (1) message composer (alias + message), (2) message list, and (3) periodic refresh using React Query polling (not real-time sockets).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-client-side-and-server-side-safety-constraints-rate-limiting-and-simple-content-rules-suitable-for-a-public-room-e-g-block-empty-messages-optionally-block-obvious-spam-patterns-and-clearly-display-a-short-community-guideline-note-in-the-ui",
+      "title": "Add basic client-side and server-side safety constraints: rate limiting and simple content rules suitable for a public room (e.g., block empty messages; optionally block obvious spam patterns), and clearly display a short community guideline note in the UI.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-distinct-visual-theme-for-the-app-not-blue-purple-a-luxury-lounge-aesthetic-e-g-deep-charcoal-champagne-gold-cream-consistent-typography-and-card-based-layout-using-the-existing-tailwind-shadcn-component-system",
+      "title": "Define and apply a coherent, distinct visual theme for the app (not blue/purple): a “luxury lounge” aesthetic (e.g., deep charcoal + champagne gold + cream), consistent typography, and card-based layout using the existing Tailwind/Shadcn component system.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-frontend-add-required-generated-images-as-static-assets-and-use-them-in-the-ui-e-g-header-hero-background-and-app-mark-served-from-frontend-public-assets-generated-no-backend-image-routing",
+      "title": "Frontend: add required generated images as static assets and use them in the UI (e.g., header/hero background and app mark), served from frontend/public/assets/generated (no backend image routing).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a sugar-mama–themed chat app (chat room experience).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Backend: implement persistent storage for chat messages in the single Motoko main actor, with APIs to create a message and to list recent messages with pagination/limits to prevent unbounded responses.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Sugar-mama themed public chat room (message board)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

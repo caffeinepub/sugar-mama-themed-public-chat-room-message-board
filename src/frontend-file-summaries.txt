@@ -1,0 +1,11 @@
+{
+  "frontend/src/index.css": "Global styles with luxury lounge OKLCH color system (deep charcoal, champagne gold, cream) for both light and dark modes, custom animations, and Inter font family.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with luxury lounge color tokens, Inter font family, custom border radii, luxury shadow utilities, and fade-in animation.",
+  "frontend/src/App.tsx": "Root application component that wraps ChatRoomPage with ThemeProvider (dark mode by default) and Toaster for notifications.",
+  "frontend/src/hooks/useChatMessages.ts": "React Query hooks for fetching messages with 3-second polling and sending messages with automatic cache invalidation.",
+  "frontend/src/lib/safety.ts": "Client-side validation utilities for message content (length, spam patterns), cooldown enforcement, and backend error formatting.",
+  "frontend/src/components/chat/CommunityGuidelines.tsx": "Alert component displaying tasteful community guidelines for the public chat room.",
+  "frontend/src/components/chat/MessageComposer.tsx": "Form component with optional alias input and message textarea, including validation, loading states, and error handling.",
+  "frontend/src/components/chat/MessageList.tsx": "Scrollable list component rendering message cards with timestamps, sender principals, and loading/empty states.",
+  "frontend/src/pages/ChatRoomPage.tsx": "Main chat room page with luxury header (background image and logo), responsive grid layout for messages and composer, theme toggle, and footer with attribution."
+}
